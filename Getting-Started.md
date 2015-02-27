@@ -62,5 +62,7 @@ void ChangeEnvironment(SalesforceConfig config, bool login = false);
 
 We can use the session id if we want, but the method automatically uses the last session id retrieved as long as it is not stale.
 
+#### Next steps
+
 Now let's set up the classes that we'll use to query/push data.
 [Setting up DTOs](https://github.com/clamidity/SalesforceMagic/wiki/Setting-up-DTOs)
