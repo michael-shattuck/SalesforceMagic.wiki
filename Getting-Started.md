@@ -1,4 +1,4 @@
-The constructor of the SalesforceClient takes a `SalesforceConfig` object, and an optional boolean parameter which can be set to automatically log the client in upon instantiation.
+The constructor of the SalesforceClient takes a `SalesforceConfig` object, and an optional boolean parameter which can be set to automatically log the client in upon instantiating.
 
 ```csharp
 SalesforceClient(SalesforceConfig config, bool login = false)
