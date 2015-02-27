@@ -5,7 +5,7 @@ public void Main()
 {
     var config = new SalesforceConfig
     {
-        Environment = "", // This can be used to differentiate between multiple environments
+        Environment = "", // Can be used to differentiate between multiple environments
         Username = "salesforceUsername",
         Password = "salesforcePassword",
         SecurityToken = "securityToken",
@@ -19,10 +19,31 @@ public void Main()
 }
 ```
 
-Let's grab the session id:
+SalesforceMagic also provides the following Utility methods
+
+#### GetSessionId
+
+This method can be used to retrieve the current session id.
 
 ```csharp
 string sessionId = client.GetSessionId();
+```
+#### GetSession
+
+This method returns a `SalesforceSession` object
+
+```csharp
+string sessionId = client.GetSessionId();
+
+// returns
+public class SalesforceSession
+{
+    public string SessionId { get; set; }
+    public string InstanceUrl { get; set; }
+    public string Environment { get; set; }
+    public bool IsSandbox { get; set; }
+    public DateTime LastLogin { get; set; }
+}
 ```
 
 We can use the session id if we want, but the method automatically uses the last session id retrieved as long as it is not stale.
