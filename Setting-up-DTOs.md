@@ -33,3 +33,7 @@ I have also run into situations where I had data that I needed for the internals
 [SalesforceIgnore]
 public string ExampleField { get; set; } // This field will not be used by SalesforceMagic
 ```
+
+#### Next Steps
+
+Now let's actually use these DTOs to retrieve and push data.
