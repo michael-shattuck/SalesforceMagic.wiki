@@ -1,4 +1,10 @@
-Start by setting up the configuration and Salesforce client:
+The constructor of the SalesforceClient takes a `SalesforceConfig` object, and an optional boolean parameter which can be set to automatically log the client in upon instantiation.
+
+```csharp
+SalesforceClient(SalesforceConfig config, bool login = false)
+```
+
+Let's get started by setting up the configuration and Salesforce client:
 
 ```csharp
 public void Main()
@@ -44,6 +50,14 @@ public class SalesforceSession
     public bool IsSandbox { get; set; }
     public DateTime LastLogin { get; set; }
 }
+```
+
+#### ChangeEnvironment
+
+SalesforceMagic gives you the ability to change the current environment of a particular client.
+
+```csharp
+void ChangeEnvironment(SalesforceConfig config, bool login = false);
 ```
 
 We can use the session id if we want, but the method automatically uses the last session id retrieved as long as it is not stale.
