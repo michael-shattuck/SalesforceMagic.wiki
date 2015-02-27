@@ -5,8 +5,10 @@ public void Main()
 {
     var config = new SalesforceConfig
     {
+        Environment = "", // This can be used to differentiate between multiple environments
         Username = "salesforceUsername",
         Password = "salesforcePassword",
+        SecurityToken = "securityToken",
         IsSandbox = true
     }
 
