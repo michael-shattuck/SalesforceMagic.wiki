@@ -13,3 +13,23 @@ public class vAttachment : SObject
     public string S3Id { get; set; }
 }
 ```
+
+
+
+SalesforceMagic also makes use of attributes for specifying whether a field should be ignored, or readonly.
+
+##### SalesforceReadonly
+By default all fields are used when querying and pushing data. This, however, isn't always ideal as it is possibly you will query data with the intention of updating only certain fields. the SalesforceReadonly attribute is used to ensure that a field is populated when queried, but not pushed to Salesforce.
+
+```csharp
+[SalesforceReadonly]
+public string ExampleField { get; set; } // This field will populated, but not pushed
+```
+
+##### SalesforceIgnore
+I have also run into situations where I had data that I needed for the internals of an application, but that I didn't care about pulling or pushing from Salesforce. This attribute allows you to completely ignore a particular property.
+
+```csharp
+[SalesforceIgnore]
+public string ExampleField { get; set; } // This field will not be used by SalesforceMagic
+```
