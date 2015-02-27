@@ -1,10 +1,10 @@
-Let's grab 5 vAttachments. We'll start by creating a C# class to represent out vAttachment. SalesforceMagic provides custom attributes that allow you to have pretty and simple classes while mapping to custom field names in Salesforce:
+We'll start by creating a C# class to represent out vAttachment. SalesforceMagic provides custom attributes that allow you to have pretty and simple classes while mapping to custom field names in Salesforce:
 
 ```csharp
-[SalesforceName("vAttachment__c")]
-public class vAttachment : SObject
+[SalesforceName("Example_Attachment__c")]
+public class ExampleAttachment : SObject // The SObject contains an Id property
 {
-    public string Id { get; set; }
+    public DateTime CreatedDate { get; set; }
 
     [SalesforceName("Filename__c")]
     public string FileName { get; set; }
@@ -37,3 +37,4 @@ public string ExampleField { get; set; } // This field will not be used by Sales
 #### Next Steps
 
 Now let's actually use these DTOs to retrieve and push data.
+[Using the SOAP API](https://github.com/clamidity/SalesforceMagic/wiki/Using-the-SOAP-API)
