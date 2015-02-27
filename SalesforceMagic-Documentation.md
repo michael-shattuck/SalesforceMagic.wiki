@@ -1,5 +1,3 @@
-###SalesforceMagic Documentation
-
 ### Currently Implemented Features ###
 * Dynamic SOQL query generation based on generic type interpretation
 * Expression and predicate visitation allowing users to create both simple and complicated where conditions using powerful lambda expressions.
