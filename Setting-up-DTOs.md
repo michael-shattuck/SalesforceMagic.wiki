@@ -34,6 +34,15 @@ I have also run into situations where I had data that I needed for the internals
 public string ExampleField { get; set; } // This field will not be used by SalesforceMagic
 ```
 
+Currently SalesforceMagic will nullify anything property that is passed to Salesforce with a null or empty value. If you want to avoid nullifying a particular property the SalesforceIgnore attribute can be used to ignore any properties that have a null value.
+
+```csharp
+public int? ExampleField { get; set; } // This field will nullify the value in Salesforce if set to null
+
+[SalesforceIgnore(IfEmpty = true)]
+public int? ExampleField2 { get; set; } // This field will ignored if the value is null
+```
+
 #### Next Steps
 
 Now let's actually use these DTOs to retrieve and push data.
