@@ -1,8 +1,9 @@
 We'll start by creating a C# class to represent out vAttachment. SalesforceMagic provides custom attributes that allow you to have pretty and simple classes while mapping to custom field names in Salesforce:
 
 ```csharp
+// The SObject contains an Id property
 [SalesforceName("Example_Attachment__c")]
-public class ExampleAttachment : SObject // The SObject contains an Id property
+public class ExampleAttachment : SObject
 {
     public DateTime CreatedDate { get; set; }
 
