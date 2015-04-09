@@ -25,6 +25,24 @@ public void Main()
 }
 ```
 
+If already connected to Salesforce using OAuth 2, you can just use the user's `access_token` and `instance_url` to build a session in the config.
+
+```csharp
+var config = new SalesforceConfig 
+{ 
+    Session = new SalesforceSession
+    {
+        SessionId = accessToken, // "access_token" retrieved using OAuth 2
+        InstanceUrl = instanceUrl // "instance_url" retrieved with access token
+    } 
+};
+
+using (var client = new SalesforceClient(config)) 
+{
+    // Salesforce logic
+}
+```
+
 SalesforceMagic also provides the following Utility methods
 
 #### GetSessionId
