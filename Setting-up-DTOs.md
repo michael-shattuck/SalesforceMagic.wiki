@@ -15,7 +15,12 @@ public class ExampleAttachment : SObject
 }
 ```
 
-
+The SalesforceName attribute also allows you to use the __r notation in Salesforce to access related fields.
+```csharp
+[SalesforceName("Employee_Address__r.Street_Address__c")]
+public string StreetAddress { get; set; }
+```
+This can be stacked to the limit that Salesforce will allow. See [Salesforce Relationship Queries](https://www.salesforce.com/us/developer/docs/dbcom_soql_sosl/Content/sforce_api_calls_soql_relationships.htm) for more details.
 
 SalesforceMagic also makes use of attributes for specifying whether a field should be ignored, or readonly.
 
