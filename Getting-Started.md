@@ -16,7 +16,7 @@ public void Main()
         Password = "salesforcePassword",
         SecurityToken = "securityToken",
         IsSandbox = true
-    }
+    };
 
     using (SalesforceClient client = new SalesforceClient(config))
     {
